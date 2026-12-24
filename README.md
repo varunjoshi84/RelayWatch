@@ -1,10 +1,31 @@
-# RelayWatch — Distributed Webhook Reliability Engine
+<div align="center">
 
-RelayWatch is a centralized, fault-tolerant webhook ingestion, queuing, delivery, and observability platform built with the MERN stack, Redis, BullMQ, and Socket.IO. It decouples webhook ingestion from outbound HTTP delivery using a transactional outbox, independent worker processes, exponential backoff with jitter, per-endpoint rate limiting, circuit breakers, and a Dead Letter Queue (DLQ) with controlled replay.
+<img src="Frontend/src/assets/logo.svg" alt="RelayWatch" width="56" />
+
+# RelayWatch
+
+### Distributed Webhook Reliability Engine
+
+![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5.2-000000?style=for-the-badge&logo=express&logoColor=white)
+![React](https://img.shields.io/badge/React-19.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_9-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-BullMQ_5-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-4.8-010101?style=for-the-badge&logo=socket.io&logoColor=white)
+![Jest](https://img.shields.io/badge/Jest-Supertest-C21325?style=for-the-badge&logo=jest&logoColor=white)
+![License](https://img.shields.io/badge/License-ISC-FFD400?style=for-the-badge)
+
+**A fault-tolerant, distributed webhook ingestion, delivery, and observability platform.**
+Featuring a transactional outbox, independent BullMQ worker processes, exponential backoff with jitter, per-endpoint rate limiting, circuit breakers, Dead Letter Queue replay, SSRF protection, and real-time Socket.IO monitoring.
+
+[Data Flow Diagram](#-data-flow-diagram-dfd) • [Web Dashboard](Frontend) • [Backend Core](Backend) • [Quick Start](#-quick-start) • [API Overview](#-api-overview)
+
+</div>
 
 ---
 
-## Key Capabilities
+## 🌟 Key Highlights
 
 - **Reliable Event Ingestion & Transactional Outbox**: Persists accepted webhook events alongside an outbox record in MongoDB (with standalone fallback when not running a replica set) before publishing jobs to Redis/BullMQ via an independent dispatcher process.
 - **Distributed Worker Processing**: Independent Node.js worker processes consume BullMQ jobs concurrently, sign outbound payloads with HMAC-SHA256 (`X-RelayWatch-Signature`, `X-RelayWatch-Timestamp`), and record per-attempt latency and error categories.
