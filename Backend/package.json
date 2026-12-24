@@ -7,6 +7,28 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev:api": "node src/processes/apiServer.js",
+    "dev:outbox": "node src/processes/outboxDispatcher.js",
+    "dev:worker": "node src/processes/webhookWorker.js",
+    "seed": "node src/utils/seedData.js",
+    "test": "jest --runInBand --forceExit"
+  },
+  "dependencies": {
+    "axios": "^1.23.0",
+    "bcryptjs": "^3.0.3",
+    "bullmq": "^6.9.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
   }
 }
