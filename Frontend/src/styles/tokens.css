@@ -1,0 +1,49 @@
+:root {
+  --bg-page: #ffffff;
+  --bg-sidebar: #000000;
+  --bg-card: #ffffff;
+  --bg-card-dark: #000000;
+  --bg-track: #efefef;
+
+  --accent-yellow: #ffd400;
+  --accent-yellow-hover: #f2c900;
+
+  --text-primary: #000000;
+  --text-secondary: #555555;
+  --text-muted: #777777;
+  --text-inverse: #ffffff;
+
+  --border-card: 1.5px solid #000000;
+  --border-row: 1px solid #e5e5e5;
+  --border-input: 1.5px solid #000000;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  --sidebar-width: 210px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
